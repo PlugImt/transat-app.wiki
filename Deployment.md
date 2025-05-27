@@ -145,7 +145,6 @@ eas build --profile production --platform all
 ```bash
 # API Configuration
 EXPO_PUBLIC_API_URL=https://api.transat.resel.fr
-EXPO_PUBLIC_WS_URL=wss://api.transat.resel.fr/ws
 
 # Authentication
 EXPO_PUBLIC_JWT_SECRET=production_secret_key
@@ -158,30 +157,9 @@ EXPO_PUBLIC_ANALYTICS_ID=analytics_tracking_id
 EXPO_PUBLIC_FCM_SERVER_KEY=firebase_server_key
 ```
 
-#### Staging Environment
-```bash
-# API Configuration  
-EXPO_PUBLIC_API_URL=https://staging-api.transat.resel.fr
-EXPO_PUBLIC_WS_URL=wss://staging-api.transat.resel.fr/ws
-
-# Debug Settings
-EXPO_PUBLIC_DEBUG_MODE=true
-EXPO_PUBLIC_LOG_LEVEL=debug
-```
 
 ### Secrets Management
 
-#### EAS Secrets
-Sensitive environment variables are stored as EAS secrets:
-
-```bash
-# Set production secrets
-eas secret:create --scope project --name API_SECRET --value "secret_value"
-eas secret:create --scope project --name DATABASE_URL --value "postgresql://..."
-
-# List secrets
-eas secret:list --scope project
-```
 
 #### Local Development
 ```bash
@@ -190,107 +168,6 @@ EXPO_PUBLIC_API_URL=http://localhost:8080
 EXPO_PUBLIC_DEBUG_MODE=true
 ```
 
-## 🔄 CI/CD Pipeline
-
-### GitHub Actions Workflow
-
-#### Build Workflow
-```yaml
-name: EAS Build
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-jobs:
-  build:
-    name: Build and Submit
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check for EXPO_TOKEN
-        run: |
-          if [ -z "${{ secrets.EXPO_TOKEN }}" ]; then
-            echo "You must provide an EXPO_TOKEN secret"
-            exit 1
-          fi
-
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      - name: Setup Node
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18.x
-          cache: npm
-
-      - name: Setup EAS
-        uses: expo/expo-github-action@v8
-        with:
-          expo-version: latest
-          eas-version: latest
-          token: ${{ secrets.EXPO_TOKEN }}
-
-      - name: Install dependencies
-        run: npm ci --legacy-peer-deps
-
-      - name: Build on EAS
-        run: eas build --platform all --non-interactive
-```
-
-#### Release Workflow
-```yaml
-name: Release
-on:
-  release:
-    types: [published]
-
-jobs:
-  build-and-submit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      
-      - name: Setup EAS
-        uses: expo/expo-github-action@v8
-        with:
-          token: ${{ secrets.EXPO_TOKEN }}
-      
-      - name: Build for production
-        run: eas build --platform all --profile production --non-interactive
-      
-      - name: Submit to stores
-        run: eas submit --platform all --non-interactive
-```
-
-### Automated Testing
-```yaml
-name: Test
-on: [push, pull_request]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      
-      - name: Setup Node
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18.x
-          
-      - name: Install dependencies
-        run: npm ci --legacy-peer-deps
-        
-      - name: Run tests
-        run: npm test
-        
-      - name: Type check
-        run: npm run check-types
-        
-      - name: Lint
-        run: npm run lint
-```
 
 ## 📦 Release Process
 
@@ -426,91 +303,4 @@ Sentry.init({
 });
 ```
 
-#### Performance Monitoring
-- App start time tracking
-- Screen navigation performance
-- API response time monitoring
-- Memory usage tracking
 
-### Expo Analytics
-
-#### Usage Tracking
-```typescript
-import { Analytics } from 'expo-analytics';
-
-const analytics = new Analytics(process.env.EXPO_PUBLIC_ANALYTICS_ID);
-
-// Track screen views
-analytics.event('screen_view', {
-  screen_name: 'Home',
-  user_type: 'student'
-});
-
-// Track user actions
-analytics.event('button_click', {
-  button_name: 'book_washing_machine',
-  location: 'home_widget'
-});
-```
-
-### Deployment Metrics
-
-#### Key Performance Indicators
-- **Crash Rate**: < 0.1%
-- **App Store Rating**: > 4.5 stars
-- **Load Time**: < 3 seconds
-- **API Response Time**: < 500ms
-- **User Retention**: > 80% (7-day)
-
-#### Monitoring Dashboard
-- Real-time error tracking
-- Performance metrics
-- User engagement analytics
-- App store review monitoring
-
-## 🚨 Rollback Procedures
-
-### Emergency Rollback
-
-#### App Store Rollback
-1. **Immediate Action**
-   - Contact Apple/Google support
-   - Request expedited review for hotfix
-
-2. **Communication**
-   - Notify users via push notification
-   - Update app store description
-   - Post on social media channels
-
-#### EAS Build Rollback
-```bash
-# Revert to previous working build
-eas build --profile production --platform all
-
-# Submit previous version
-eas submit --platform all
-```
-
-### Hotfix Process
-1. **Create Hotfix Branch**
-   ```bash
-   git checkout -b hotfix/critical-fix main
-   ```
-
-2. **Minimal Fix**
-   - Address only the critical issue
-   - Avoid additional changes
-
-3. **Fast-Track Testing**
-   - Quick smoke tests
-   - Core functionality verification
-
-4. **Emergency Deployment**
-   ```bash
-   eas build --profile production --platform all --non-interactive
-   eas submit --platform all --non-interactive
-   ```
-
----
-
-**Next Steps**: Review the [Testing & Quality](Testing-and-Quality) documentation for quality assurance processes. 

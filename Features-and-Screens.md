@@ -268,12 +268,6 @@ export const FormScreen = () => {
 - **Campus Updates**: Important announcements and events
 - **Social Notifications**: Game invitations, club updates
 
-### Offline Support
-- **Cached Data**: Local data persistence
-- **Offline Indicators**: Network status awareness
-- **Sync on Reconnect**: Automatic data synchronization
-- **Queue Operations**: Offline action queuing
-
 ## 📊 Analytics & Tracking
 
 ### User Analytics

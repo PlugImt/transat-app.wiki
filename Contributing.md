@@ -8,12 +8,11 @@ Thank you for your interest in contributing to Transat 2.0! This document provid
 
 ### Core Team
 
-- **Lucie** ([@luclu7](https://github.com/luclu7)) - Lead Developer
-- **Yohann** ([@yohann69](https://github.com/yohann69)) - Full-Stack Developer
+- **Yohann** ([@yohann69](https://github.com/yohann69)) - Lead Developer
+- **Lucie** ([@luclu7](https://github.com/luclu7)) - Full-Stack Developer
 - **Enzo** ([@HeineZo](https://github.com/HeineZo)) - Frontend Developer
-- **Matis Byar** ([@matisbyar](https://github.com/matisbyar)) - Backend Developer
-- **Zephyr** ([@zephyr-dassouli](https://github.com/zephyr-dassouli)) - Developer
 - **Max** ([@maxbodin](https://github.com/maxbodin)) - Developer
+- **Zephyr** ([@zephyr-dassouli](https://github.com/zephyr-dassouli)) - Original developer
 
 ### Organization
 
@@ -180,27 +179,6 @@ export const userPreferencesAtom = atom({
 - Handle offline scenarios gracefully
 - Minimize API calls
 
-### Testing Standards
-
-#### Unit Tests
-- Write tests for all utility functions
-- Test custom hooks thoroughly
-- Use Jest and React Native Testing Library
-
-```typescript
-// ✅ Good Test Example
-describe('formatDate', () => {
-  it('should format date correctly', () => {
-    const date = new Date('2024-01-15');
-    expect(formatDate(date, 'en')).toBe('January 15, 2024');
-  });
-});
-```
-
-#### Integration Tests
-- Test complete user flows
-- Mock external dependencies
-- Test error scenarios
 
 ## 🔄 Development Workflow
 
