@@ -8,7 +8,7 @@ Thank you for your interest in contributing to Transat 2.0! This document provid
 
 ### Core Team
 
-- **Yohann** ([@yohann69](https://github.com/yohann69)) - Lead Developer
+- ~~**Yohann**~~ Cursor ([@yohann69](https://github.com/yohann69)) - Lead Developer
 - **Lucie** ([@luclu7](https://github.com/luclu7)) - Full-Stack Developer
 - **Enzo** ([@HeineZo](https://github.com/HeineZo)) - Frontend Developer
 - **Max** ([@maxbodin](https://github.com/maxbodin)) - Developer
